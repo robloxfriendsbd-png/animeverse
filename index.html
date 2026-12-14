@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AnimeVerse - Free Anime World</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090b16;color:white;
+ font-family:Arial,sans-serif
+}
+header{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:18px 6%;background:#111426;
+ position:sticky;top:0;z-index:5
+}
+.logo{font-size:25px;font-weight:900;color:#a78bfa}
+nav a{color:white;text-decoration:none;margin-left:15px}
+.hero{
+ padding:65px 7%;background:linear-gradient(120deg,#24134b,#10172c);
+}
+.hero h1{font-size:42px;margin:0 0 12px}
+.hero p{color:#d2d1e3}
+button{
+ background:#8b5cf6;color:white;border:0;
+ padding:12px 18px;border-radius:8px;
+ cursor:pointer;font-weight:bold
+}
+.search{
+ width:90%;max-width:600px;display:block;
+ margin:25px auto;padding:15px;
+ border:1px solid #383b52;border-radius:10px;
+ background:#171a2b;color:white;font-size:16px
+}
+.container{padding:25px 6%}
+h2{margin-top:15px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.categories button{background:#24263a}
+.categories button.active{background:#8b5cf6}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
+ gap:18px
+}
+.card{
+ background:#171a2b;border-radius:12px;overflow:hidden;
+ cursor:pointer;transition:.2s
+}
+.card:hover{transform:translateY(-5px)}
+.poster{
+ height:205px;display:flex;align-items:center;
+ justify-content:center;text-align:center;padding:12px;
+ font-size:21px;font-weight:bold;
+ background:linear-gradient(145deg,#5b21b6,#111827)
+}
+.card:nth-child(3n) .poster{
+ background:linear-gradient(145deg,#be185d,#1e1b4b)
+}
+.card:nth-child(2n) .poster{
+ background:linear-gradient(145deg,#0369a1,#172554)
+}
+.info{padding:12px}
+.info p{color:#a5a7bd;font-size:13px}
+.modal{
+ display:none;position:fixed;inset:0;z-index:10;
+ background:#000e;overflow:auto;padding:20px
+}
+.modal-box{
+ max-width:850px;margin:25px auto;background:#171a2b;
+ padding:22px;border-radius:14px
+}
+.close{float:right;background:#36394d}
+video{width:100%;background:black;border-radius:10px}
+select{
+ padding:10px;background:#24263a;color:white;
+ border:1px solid #555;border-radius:7px;margin:5px 0
+}
+footer{text-align:center;padding:35px;color:#999}
+@media(max-width:600px){
+ .hero h1{font-size:32px}
+ nav a{margin-left:7px;font-size:13px}
+ .poster{height:175px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🌌 AnimeVerse</div>
+ <nav>
+  <a href="#">Home</a>
+  <a href="#anime">Anime</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <h1>Welcome to AnimeVerse</h1>
+ <p>Your Anime World. Your Language. Your Adventure.</p>
+ <p>Discover anime and watch legally available videos.</p>
+ <a href="#anime"><button>Explore Anime</button></a>
+</section>
+
+<input id="search" class="search"
+ placeholder="🔍 Search Anime..."
+ oninput="renderAnime()">
+
+<main class="container" id="anime">
+ <h2>🔥 Explore Anime</h2>
+ <div class="categories" id="categories"></div>
+ <div class="grid" id="animeGrid"></div>
+</main>
+
+<div class="modal" id="playerModal">
+ <div class="modal-box">
+  <button class="close" onclick="closePlayer()">✕ Close</button>
+  <h2 id="animeTitle">Anime</h2>
+  <p id="animeDescription"></p>
+  <video id="videoPlayer" controls playsinline></video>
+  <div id="trackOptions"></div>
+  <p id="playerMessage"></p>
+ </div>
+</div>
+
+<footer>
+ <h3>🌌 AnimeVerse</h3>
+ <p>Watch legally available anime content.</p>
+ <p>© 2026 AnimeVerse</p>
+</footer>
+
+<script>
+// Add only videos and subtitles you have permission to distribute.
+const animeList = [
+ {
+  title:"Anime Demo 01",
+  category:"Adventure",
+  description:"Add your anime description here.",
+  poster:"🌟",
+  video:"",
+  download:"",
+  subtitles:[]
+ },
+ {
+  title:"Anime Demo 02",
+  category:"Action",
+  description:"Add your anime description here.",
+  poster:"⚔️",
+  video:"",
+  download:"",
+  subtitles:[]
+ },
+ {
+  title:"Anime Demo 03",
+  category:"Fantasy",
+  description:"Add your anime description here.",
+  poster:"🐉",
+  video:"",
+  download:"",
+  subtitles:[]
+ }
+];
+
+let activeCategory="All";
+
+function renderCategories(){
+ const categories=["All",...new Set(animeList.map(a=>a.category))];
+ document.getElementById("categories").innerHTML=
+ categories.map(c=>`
+ <button class="${c===activeCategory?'active':''}"
+ onclick="setCategory('${c}')">${c}</button>
+ `).join("");
+}
+
+function setCategory(category){
+ activeCategory=category;
+ renderAnime();
+}
+
+function renderAnime(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const results=animeList.filter(a=>
+  a.title.toLowerCase().includes(query) &&
+  (activeCategory==="All"||a.category===activeCategory)
+ );
+
+ document.getElementById("animeGrid").innerHTML=results.length?
+ results.map(a=>`
+ <div class="card" onclick="openPlayer('${a.title.replace(/'/g,"\\'")}')">
+  <div class="poster">${a.poster}</div>
+  <div class="info">
+   <strong>${a.title}</strong>
+   <p>${a.category}</p>
+  </div>
+ </div>
+ `).join(""):"<p>No anime found.</p>";
+
+ renderCategories();
+}
+
+function openPlayer(title){
+ const anime=animeList.find(a=>a.title===title);
+ if(!anime)return;
+
+ document.getElementById("animeTitle").textContent=anime.title;
+ document.getElementById("animeDescription").textContent=anime.description;
+
+ const video=document.getElementById("videoPlayer");
+ video.pause();
+ video.removeAttribute("src");
+ video.querySelectorAll("track").forEach(t=>t.remove());
+ video.load();
+
+ const message=document.getElementById("playerMessage");
+ const options=document.getElementById("trackOptions");
+ options.innerHTML="";
+
+ if(anime.video){
+  video.src=anime.video;
+  message.textContent="Video ready to play.";
+ }else{
+  message.textContent="Video not added yet. Add an authorized video URL in the animeList section of the code.";
+ }
+
+ anime.subtitles.forEach(track=>{
+  const t=document.createElement("track");
+  t.kind="subtitles";
+  t.label=track.language;
+  t.srclang=track.code;
+  t.src=track.url;
+  video.appendChild(t);
+ });
+
+ if(anime.subtitles.length){
+  options.textContent="Available subtitles: "+
+   anime.subtitles.map(t=>t.language).join(", ");
+ }
+
+ if(anime.download){
+  const link=document.createElement("a");
+  link.href=anime.download;
+  link.download="";
+  link.textContent="⬇ Download authorized video";
+  link.style="display:block;color:#c4b5fd;margin-top:15px";
+  options.appendChild(link);
+ }
+
+ document.getElementById("playerModal").style.display="block";
+}
+
+function closePlayer(){
+ const video=document.getElementById("videoPlayer");
+ video.pause();
+ video.removeAttribute("src");
+ video.load();
+ document.getElementById("playerModal").style.display="none";
+}
+
+renderAnime();
+</script>
+</body>
+</html>
