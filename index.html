@@ -1,261 +1,136 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AnimeVerse - Free Anime World</title>
+<meta name="theme-color" content="#080910">
+<title>AnimeVerse — Your Anime Universe</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#090b16;color:white;
- font-family:Arial,sans-serif
-}
-header{
- display:flex;align-items:center;justify-content:space-between;
- padding:18px 6%;background:#111426;
- position:sticky;top:0;z-index:5
-}
-.logo{font-size:25px;font-weight:900;color:#a78bfa}
-nav a{color:white;text-decoration:none;margin-left:15px}
-.hero{
- padding:65px 7%;background:linear-gradient(120deg,#24134b,#10172c);
-}
-.hero h1{font-size:42px;margin:0 0 12px}
-.hero p{color:#d2d1e3}
-button{
- background:#8b5cf6;color:white;border:0;
- padding:12px 18px;border-radius:8px;
- cursor:pointer;font-weight:bold
-}
-.search{
- width:90%;max-width:600px;display:block;
- margin:25px auto;padding:15px;
- border:1px solid #383b52;border-radius:10px;
- background:#171a2b;color:white;font-size:16px
-}
-.container{padding:25px 6%}
-h2{margin-top:15px}
-.categories{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-.categories button{background:#24263a}
-.categories button.active{background:#8b5cf6}
-.grid{
- display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
- gap:18px
-}
-.card{
- background:#171a2b;border-radius:12px;overflow:hidden;
- cursor:pointer;transition:.2s
-}
-.card:hover{transform:translateY(-5px)}
-.poster{
- height:205px;display:flex;align-items:center;
- justify-content:center;text-align:center;padding:12px;
- font-size:21px;font-weight:bold;
- background:linear-gradient(145deg,#5b21b6,#111827)
-}
-.card:nth-child(3n) .poster{
- background:linear-gradient(145deg,#be185d,#1e1b4b)
-}
-.card:nth-child(2n) .poster{
- background:linear-gradient(145deg,#0369a1,#172554)
-}
-.info{padding:12px}
-.info p{color:#a5a7bd;font-size:13px}
-.modal{
- display:none;position:fixed;inset:0;z-index:10;
- background:#000e;overflow:auto;padding:20px
-}
-.modal-box{
- max-width:850px;margin:25px auto;background:#171a2b;
- padding:22px;border-radius:14px
-}
-.close{float:right;background:#36394d}
-video{width:100%;background:black;border-radius:10px}
-select{
- padding:10px;background:#24263a;color:white;
- border:1px solid #555;border-radius:7px;margin:5px 0
-}
-footer{text-align:center;padding:35px;color:#999}
-@media(max-width:600px){
- .hero h1{font-size:32px}
- nav a{margin-left:7px;font-size:13px}
- .poster{height:175px}
-}
+:root{--bg:#080910;--panel:#151724;--panel2:#1d2030;--text:#f7f7fb;--muted:#a4a7b8;--accent:#a78bfa;--accent2:#7c3aed;--line:#303246;--good:#58d6a2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}.hidden{display:none!important}
+header{height:68px;position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:24px;padding:0 5%;background:rgba(8,9,16,.94);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
+.brand{font-weight:950;font-size:23px;letter-spacing:-1px;color:#c4a8ff;white-space:nowrap}.brand span{color:white}
+nav{display:flex;gap:20px;align-items:center}nav a{text-decoration:none;color:#d7d7e2;font-size:14px}nav a:hover{color:white}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:10px}.icon-btn,.secondary{background:#242638;color:white;border:1px solid #ffffff16;border-radius:9px;padding:9px 12px}.primary{background:linear-gradient(135deg,#9b6bfa,#6736cb);color:white;border:0;border-radius:9px;padding:11px 16px;font-weight:750}.primary:hover{filter:brightness(1.12)}.secondary:hover,.icon-btn:hover{background:#34374d}
+.hero{min-height:430px;display:flex;align-items:end;padding:60px 7% 55px;background:linear-gradient(90deg,#090a12 0%,#090a12dd 36%,#090a1240 100%),linear-gradient(0deg,#080910 0%,transparent 45%),url('https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1800&q=85') center 32%/cover}
+.hero-content{max-width:610px}.eyebrow{color:#c4a8ff;text-transform:uppercase;font-size:12px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02;margin:12px 0}.hero p{color:#d0d0dc;line-height:1.65;max-width:540px}.hero-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+main{max-width:1500px;margin:auto;padding:25px 5% 70px}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0 25px}.search{flex:1;min-width:210px;background:#171927;border:1px solid var(--line);border-radius:10px;padding:13px 15px;color:white;outline:none}.search:focus,input:focus,textarea:focus,select:focus{border-color:var(--accent)!important;outline:none}.select{background:#171927;border:1px solid var(--line);border-radius:10px;padding:12px;color:white}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 15px}.section-head h2{font-size:21px;margin:0}.muted{color:var(--muted);font-size:13px}
+.chips{display:flex;gap:8px;overflow:auto;padding:2px 0 14px}.chip{border:1px solid var(--line);background:#171927;color:#d9d9e4;padding:8px 14px;border-radius:30px;white-space:nowrap}.chip.active{background:#8b5cf6;border-color:#8b5cf6;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:17px}.card{min-width:0;cursor:pointer}.poster{position:relative;aspect-ratio:2/3;border-radius:11px;overflow:hidden;background:linear-gradient(145deg,#41316c,#171927);border:1px solid #ffffff12}.poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}.card:hover .poster img{transform:scale(1.06)}.poster-fallback{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;font-size:22px;font-weight:900;background:linear-gradient(145deg,#55408b,#141725)}.poster-tag{position:absolute;left:8px;top:8px;background:#080910cc;padding:5px 8px;border-radius:6px;font-size:10px}.card-title{font-size:14px;font-weight:750;margin:9px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card-meta{font-size:12px;color:var(--muted)}.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+footer{border-top:1px solid #ffffff12;padding:35px 5%;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:#000d;z-index:40;display:none;overflow:auto;padding:18px}.modal.open{display:block}.dialog{max-width:900px;margin:25px auto;background:#151724;border:1px solid #ffffff20;border-radius:16px;overflow:hidden;box-shadow:0 25px 90px #0009}.dialog-top{padding:20px 22px;display:flex;justify-content:space-between;gap:15px}.dialog-body{padding:0 22px 24px}.detail-layout{display:grid;grid-template-columns:190px 1fr;gap:22px}.detail-poster{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;background:#28243d}.detail-copy h2{margin:0 0 8px;font-size:28px}.detail-copy p{color:#c2c4d1;line-height:1.6}.pills{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.pill{background:#272a3c;border-radius:20px;padding:6px 10px;font-size:11px;color:#ddd}.episode-list{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}.episode-list button{background:#292c40;color:white;border:1px solid #ffffff15;border-radius:8px;padding:9px 12px}.episode-list button.active{background:#7546d2}
+.player-wrap{background:#05060a;border-radius:12px;overflow:hidden;margin-top:15px}.player-wrap video{width:100%;max-height:480px;display:block;background:black}.player-note{font-size:12px;color:var(--muted);line-height:1.5;margin:9px 0}.player-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.player-controls select{max-width:100%;background:#242638;color:white;border:1px solid var(--line);padding:9px;border-radius:8px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#c4c5d1}.field input,.field textarea,.field select{width:100%;padding:11px;background:#0f111c;color:white;border:1px solid var(--line);border-radius:8px}.field textarea{min-height:75px;resize:vertical}.admin-list{display:grid;gap:8px;margin-top:15px}.admin-row{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#202335;padding:10px;border-radius:8px;font-size:13px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#292d40;border:1px solid #ffffff22;color:white;padding:12px 18px;border-radius:10px;z-index:80;display:none;max-width:90%;text-align:center}
+@media(max-width:700px){header{padding:0 4%;gap:12px}.brand{font-size:19px}nav{gap:11px}nav a{font-size:12px}.hero{min-height:380px;padding:45px 6%}.hero h1{font-size:42px}main{padding-left:4%;padding-right:4%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.detail-layout{grid-template-columns:105px 1fr;gap:13px}.detail-copy h2{font-size:21px}.dialog-body{padding:0 14px 18px}.dialog-top{padding:15px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-
 <header>
- <div class="logo">🌌 AnimeVerse</div>
- <nav>
-  <a href="#">Home</a>
-  <a href="#anime">Anime</a>
- </nav>
+ <a class="brand" href="#home" style="text-decoration:none">🌌 ANIME<span>VERSE</span></a>
+ <nav><a href="#home">Home</a><a href="#catalog">Explore</a><a href="#watchlist" onclick="filterWatchlist()">My List</a></nav>
+ <div class="header-actions"><button class="icon-btn" onclick="openAdmin()">＋ Add</button></div>
 </header>
 
-<section class="hero">
- <h1>Welcome to AnimeVerse</h1>
- <p>Your Anime World. Your Language. Your Adventure.</p>
- <p>Discover anime and watch legally available videos.</p>
- <a href="#anime"><button>Explore Anime</button></a>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">Your next adventure starts here</div>
+  <h1>Anime lives<br>here.</h1>
+  <p>Discover stories, explore new worlds and build your own anime watchlist. A free-to-use catalog and player for content you are authorized to watch.</p>
+  <div class="hero-buttons"><button class="primary" onclick="document.getElementById('catalog').scrollIntoView()">▶ Explore Anime</button><button class="secondary" onclick="filterWatchlist()">＋ My Watchlist</button></div>
+ </div>
 </section>
 
-<input id="search" class="search"
- placeholder="🔍 Search Anime..."
- oninput="renderAnime()">
-
-<main class="container" id="anime">
- <h2>🔥 Explore Anime</h2>
- <div class="categories" id="categories"></div>
- <div class="grid" id="animeGrid"></div>
+<main id="catalog">
+ <div class="section-head"><h2>Explore the Universe</h2><span class="muted" id="resultCount"></span></div>
+ <div class="toolbar">
+  <input class="search" id="search" placeholder="Search anime by title..." oninput="render()">
+  <select class="select" id="sort" onchange="render()"><option value="featured">Featured</option><option value="az">Name A–Z</option><option value="year">Newest year</option></select>
+ </div>
+ <div class="chips" id="chips"></div>
+ <div class="grid" id="catalogGrid"></div>
+ <div class="section-head"><h2>❤️ Your Watchlist</h2><span class="muted">Saved on this device</span></div>
+ <div class="grid" id="watchGrid"></div>
+ <p class="player-note">AnimeVerse does not include or host copyrighted anime episodes by default. Add only media you own or have permission to stream and download. Availability of free episodes depends on the rights holder.</p>
 </main>
 
-<div class="modal" id="playerModal">
- <div class="modal-box">
-  <button class="close" onclick="closePlayer()">✕ Close</button>
-  <h2 id="animeTitle">Anime</h2>
-  <p id="animeDescription"></p>
-  <video id="videoPlayer" controls playsinline></video>
-  <div id="trackOptions"></div>
-  <p id="playerMessage"></p>
+<footer><div><b style="color:#c4a8ff">🌌 AnimeVerse</b><p>One universe. Countless stories.</p></div><div>Free website interface · Single HTML file<br>© 2026 AnimeVerse</div></footer>
+
+<div class="modal" id="detailModal" onclick="backdropClose(event,'detailModal')">
+ <div class="dialog">
+  <div class="dialog-top"><span class="muted">ANIME DETAILS</span><button class="icon-btn" onclick="closeModal('detailModal')">✕</button></div>
+  <div class="dialog-body">
+   <div class="detail-layout"><img id="detailPoster" class="detail-poster" alt="Anime poster"><div class="detail-copy"><h2 id="detailTitle"></h2><div class="pills" id="detailPills"></div><p id="detailDescription"></p><div class="player-controls"><button class="primary" id="saveButton" onclick="toggleSave()">＋ My List</button></div></div></div>
+   <h3>Episodes</h3><div class="episode-list" id="episodeList"></div>
+   <div class="player-wrap"><video id="video" controls playsinline preload="metadata"></video></div>
+   <div class="player-controls"><label class="muted">Audio <select id="audioSelect"><option value="">Default audio</option></select></label><label class="muted">Subtitles <select id="subtitleSelect"><option value="">Off</option></select></label><a id="downloadLink" class="secondary hidden" href="#" download>⬇ Download</a></div>
+   <p class="player-note" id="playerNote">Choose an episode. A permitted video URL must be added by the site owner.</p>
+  </div>
  </div>
 </div>
 
-<footer>
- <h3>🌌 AnimeVerse</h3>
- <p>Watch legally available anime content.</p>
- <p>© 2026 AnimeVerse</p>
-</footer>
-
-<script>
-// Add only videos and subtitles you have permission to distribute.
-const animeList = [
- {
-  title:"Anime Demo 01",
-  category:"Adventure",
-  description:"Add your anime description here.",
-  poster:"🌟",
-  video:"",
-  download:"",
-  subtitles:[]
- },
- {
-  title:"Anime Demo 02",
-  category:"Action",
-  description:"Add your anime description here.",
-  poster:"⚔️",
-  video:"",
-  download:"",
-  subtitles:[]
- },
- {
-  title:"Anime Demo 03",
-  category:"Fantasy",
-  description:"Add your anime description here.",
-  poster:"🐉",
-  video:"",
-  download:"",
-  subtitles:[]
- }
-];
-
-let activeCategory="All";
-
-function renderCategories(){
- const categories=["All",...new Set(animeList.map(a=>a.category))];
- document.getElementById("categories").innerHTML=
- categories.map(c=>`
- <button class="${c===activeCategory?'active':''}"
- onclick="setCategory('${c}')">${c}</button>
- `).join("");
-}
-
-function setCategory(category){
- activeCategory=category;
- renderAnime();
-}
-
-function renderAnime(){
- const query=document.getElementById("search").value.toLowerCase();
- const results=animeList.filter(a=>
-  a.title.toLowerCase().includes(query) &&
-  (activeCategory==="All"||a.category===activeCategory)
- );
-
- document.getElementById("animeGrid").innerHTML=results.length?
- results.map(a=>`
- <div class="card" onclick="openPlayer('${a.title.replace(/'/g,"\\'")}')">
-  <div class="poster">${a.poster}</div>
-  <div class="info">
-   <strong>${a.title}</strong>
-   <p>${a.category}</p>
+<div class="modal" id="adminModal" onclick="backdropClose(event,'adminModal')">
+ <div class="dialog">
+  <div class="dialog-top"><div><b>AnimeVerse Studio</b><div class="muted">Manage this browser's local catalog</div></div><button class="icon-btn" onclick="closeModal('adminModal')">✕</button></div>
+  <div class="dialog-body">
+   <p class="player-note">This simple admin panel saves entries in this browser only. It is not a secure multi-user server or shared database. For a public catalog, edit the file and republish it or connect a backend.</p>
+   <form id="animeForm" onsubmit="addAnime(event)">
+    <div class="form-grid">
+     <div class="field"><label>Anime title *</label><input id="fTitle" required maxlength="90" placeholder="Example: My Anime"></div>
+     <div class="field"><label>Category</label><input id="fCategory" placeholder="Adventure"></div>
+     <div class="field"><label>Release year</label><input id="fYear" type="number" min="1900" max="2100" placeholder="2026"></div>
+     <div class="field"><label>Poster image URL</label><input id="fPoster" type="url" placeholder="https://..."></div>
+     <div class="field full"><label>Description</label><textarea id="fDescription" placeholder="Short description"></textarea></div>
+     <div class="field full"><label>Episode 1 video URL (authorized media only)</label><input id="fVideo" type="url" placeholder="https://...mp4"></div>
+     <div class="field full"><label>Episode 1 download URL (optional; only if permitted)</label><input id="fDownload" type="url" placeholder="https://...mp4"></div>
+    </div><p style="margin-top:14px"><button class="primary" type="submit">＋ Add Anime</button></p>
+   </form>
+   <h3>Your added titles</h3><div class="admin-list" id="adminList"></div>
   </div>
  </div>
- `).join(""):"<p>No anime found.</p>";
+</div>
+<div class="toast" id="toast"></div>
 
- renderCategories();
-}
-
-function openPlayer(title){
- const anime=animeList.find(a=>a.title===title);
- if(!anime)return;
-
- document.getElementById("animeTitle").textContent=anime.title;
- document.getElementById("animeDescription").textContent=anime.description;
-
- const video=document.getElementById("videoPlayer");
- video.pause();
- video.removeAttribute("src");
- video.querySelectorAll("track").forEach(t=>t.remove());
- video.load();
-
- const message=document.getElementById("playerMessage");
- const options=document.getElementById("trackOptions");
- options.innerHTML="";
-
- if(anime.video){
-  video.src=anime.video;
-  message.textContent="Video ready to play.";
- }else{
-  message.textContent="Video not added yet. Add an authorized video URL in the animeList section of the code.";
- }
-
- anime.subtitles.forEach(track=>{
-  const t=document.createElement("track");
-  t.kind="subtitles";
-  t.label=track.language;
-  t.srclang=track.code;
-  t.src=track.url;
-  video.appendChild(t);
- });
-
- if(anime.subtitles.length){
-  options.textContent="Available subtitles: "+
-   anime.subtitles.map(t=>t.language).join(", ");
- }
-
- if(anime.download){
-  const link=document.createElement("a");
-  link.href=anime.download;
-  link.download="";
-  link.textContent="⬇ Download authorized video";
-  link.style="display:block;color:#c4b5fd;margin-top:15px";
-  options.appendChild(link);
- }
-
- document.getElementById("playerModal").style.display="block";
-}
-
-function closePlayer(){
- const video=document.getElementById("videoPlayer");
- video.pause();
- video.removeAttribute("src");
- video.load();
- document.getElementById("playerModal").style.display="none";
-}
-
-renderAnime();
+<script>
+const starter=[
+ {id:"a1",title:"Naruto",category:"Action",year:2002,description:"A young ninja dreams of becoming the leader of his village. Add an authorized video source to watch.",poster:"",episodes:[{title:"Episode 1",video:"",download:"",audio:[],subtitles:[]}]},
+ {id:"a2",title:"One Piece",category:"Adventure",year:1999,description:"A crew sets sail on a grand adventure in search of a legendary treasure.",poster:"",episodes:[{title:"Episode 1",video:"",download:"",audio:[],subtitles:[]}]},
+ {id:"a3",title:"Demon Slayer",category:"Action",year:2019,description:"A fantasy adventure about courage, family and determination.",poster:"",episodes:[{title:"Episode 1",video:"",download:"",audio:[],subtitles:[]}]},
+ {id:"a4",title:"Attack on Titan",category:"Fantasy",year:2013,description:"A dramatic fantasy story set in a world surrounded by enormous walls.",poster:"",episodes:[{title:"Episode 1",video:"",download:"",audio:[],subtitles:[]}]},
+ {id:"a5",title:"My Hero Academia",category:"Action",year:2016,description:"A student works toward becoming a hero in a world of superpowers.",poster:"",episodes:[{title:"Episode 1",video:"",download:"",audio:[],subtitles:[]}]},
+ {id:"a6",title:"Spy x Family",category:"Comedy",year:2022,description:"A secret agent forms an unusual family for an important mission.",poster:"",episodes:[{title:"Episode 1",video:"",download:"",audio:[],subtitles:[]}]}
+];
+const LANGUAGES=[
+["ar","Arabic"],["bn","Bangla"],["zh","Chinese"],["cs","Czech"],["da","Danish"],["nl","Dutch"],["en","English"],["fi","Finnish"],["fr","French"],["de","German"],["el","Greek"],["gu","Gujarati"],["hi","Hindi"],["hu","Hungarian"],["id","Indonesian"],["it","Italian"],["ja","Japanese"],["jv","Javanese"],["kn","Kannada"],["ko","Korean"],["ms","Malay"],["ml","Malayalam"],["mr","Marathi"],["ne","Nepali"],["no","Norwegian"],["fa","Persian"],["pl","Polish"],["pt","Portuguese"],["pa","Punjabi"],["ro","Romanian"],["ru","Russian"],["sr","Serbian"],["si","Sinhala"],["es","Spanish"],["sw","Swahili"],["sv","Swedish"],["tl","Filipino"],["ta","Tamil"],["te","Telugu"],["th","Thai"],["tr","Turkish"],["uk","Ukrainian"],["ur","Urdu"],["vi","Vietnamese"],["yo","Yoruba"],["zu","Zulu"]
+];
+let library=load("av_library",starter),watchlist=load("av_watchlist",[]),activeCategory="All",current=null,currentEpisode=0,watchOnly=false;
+function load(k,f){try{let v=JSON.parse(localStorage.getItem(k));return v??JSON.parse(JSON.stringify(f))}catch{return JSON.parse(JSON.stringify(f))}}
+function persist(){localStorage.setItem("av_library",JSON.stringify(library));localStorage.setItem("av_watchlist",JSON.stringify(watchlist))}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",2400)}
+function imageMarkup(a){return a.poster?`<img src="${safe(a.poster)}" alt="${safe(a.title)} poster" onerror="this.remove()">`:`<div class="poster-fallback">${safe(a.title)}</div>`}
+function renderChips(){let cats=["All",...new Set(library.map(a=>a.category||"Other"))];document.getElementById("chips").innerHTML=cats.map(c=>`<button class="chip ${activeCategory===c?"active":""}" onclick="setCategory('${safe(c)}')">${safe(c)}</button>`).join("")}
+function card(a){return `<article class="card" onclick="openDetails('${safe(a.id)}')"><div class="poster">${imageMarkup(a)}<span class="poster-tag">${safe(a.category||"Anime")}</span></div><div class="card-title">${safe(a.title)}</div><div class="card-meta">${safe(a.year||"—")} · ${(a.episodes||[]).length} episode(s)</div></article>`}
+function render(){renderChips();let q=document.getElementById("search").value.toLowerCase(),items=library.filter(a=>(activeCategory==="All"||(a.category||"Other")===activeCategory)&&a.title.toLowerCase().includes(q)&&(!watchOnly||watchlist.includes(a.id)));let sort=document.getElementById("sort").value;if(sort==="az")items.sort((a,b)=>a.title.localeCompare(b.title));if(sort==="year")items.sort((a,b)=>(b.year||0)-(a.year||0));document.getElementById("resultCount").textContent=items.length+" titles";document.getElementById("catalogGrid").innerHTML=items.length?items.map(card).join(""):'<div class="empty" style="grid-column:1/-1">No titles found. Try another search or category.</div>';let saved=library.filter(a=>watchlist.includes(a.id));document.getElementById("watchGrid").innerHTML=saved.length?saved.map(card).join(""):'<div class="empty" style="grid-column:1/-1">Your watchlist is empty. Save a title to see it here.</div>'}
+function setCategory(c){activeCategory=c;watchOnly=false;render()}
+function filterWatchlist(){watchOnly=true;activeCategory="All";document.getElementById("search").value="";render();document.getElementById("catalog").scrollIntoView()}
+function openDetails(id){current=library.find(a=>a.id===id);if(!current)return;document.getElementById("detailTitle").textContent=current.title;document.getElementById("detailDescription").textContent=current.description||"No description added.";document.getElementById("detailPills").innerHTML=[current.category,current.year,(current.episodes||[]).length+" episodes"].filter(Boolean).map(x=>`<span class="pill">${safe(x)}</span>`).join("");let p=document.getElementById("detailPoster");p.src=current.poster||"";p.style.display=current.poster?"block":"none";document.getElementById("saveButton").textContent=watchlist.includes(id)?"✓ In My List":"＋ My List";document.getElementById("episodeList").innerHTML=(current.episodes||[]).map((e,i)=>`<button class="${i===0?"active":""}" onclick="playEpisode(${i})">${safe(e.title||"Episode "+(i+1))}</button>`).join("")||"No episodes added.";openModal("detailModal");if(current.episodes?.length)playEpisode(0);else clearPlayer("No episodes have been added yet.")}
+function clearPlayer(msg){let v=document.getElementById("video");v.pause();v.removeAttribute("src");v.querySelectorAll("track").forEach(t=>t.remove());v.load();document.getElementById("playerNote").textContent=msg;document.getElementById("downloadLink").classList.add("hidden");document.getElementById("audioSelect").innerHTML='<option value="">Default audio</option>';document.getElementById("subtitleSelect").innerHTML='<option value="">Off</option>'}
+function playEpisode(i){if(!current)return;currentEpisode=i;let ep=current.episodes[i],v=document.getElementById("video");clearPlayer(ep.video?"Video source loaded. Press play.":"This episode is listed, but no authorized video URL has been added yet.");document.querySelectorAll("#episodeList button").forEach((b,n)=>b.classList.toggle("active",n===i));if(ep.video){v.src=ep.video;document.getElementById("playerNote").textContent="If playback fails, check that the media host permits embedding and supports browser playback."}if(ep.download){let d=document.getElementById("downloadLink");d.href=ep.download;d.classList.remove("hidden")}let as=document.getElementById("audioSelect"),ss=document.getElementById("subtitleSelect");(ep.audio||[]).forEach((a,n)=>{let o=document.createElement("option");o.value=a.url;o.textContent=a.label;as.append(o)});(ep.subtitles||[]).forEach((s,n)=>{let o=document.createElement("option");o.value=s.url;o.textContent=s.label;ss.append(o)})}
+document.getElementById("audioSelect").addEventListener("change",e=>{if(!e.target.value)return;toast("To switch audio, this episode must have a separate authorized audio file. Reloading at the same time.");let v=document.getElementById("video"),t=v.currentTime;v.src=e.target.value;v.currentTime=t;v.play().catch(()=>{})});
+document.getElementById("subtitleSelect").addEventListener("change",e=>{let v=document.getElementById("video");v.querySelectorAll("track").forEach(t=>t.remove());if(e.target.value){let t=document.createElement("track");t.kind="subtitles";t.label=e.target.selectedOptions[0].text;t.srclang="und";t.src=e.target.value;t.default=true;v.append(t);toast("Subtitle track added. Use the video CC control if available.")}});
+function toggleSave(){if(!current)return;if(watchlist.includes(current.id))watchlist=watchlist.filter(x=>x!==current.id);else watchlist.push(current.id);persist();document.getElementById("saveButton").textContent=watchlist.includes(current.id)?"✓ In My List":"＋ My List";render()}
+function openModal(id){document.getElementById(id).classList.add("open");document.body.style.overflow="hidden"}
+function closeModal(id){document.getElementById(id).classList.remove("open");if(id==="detailModal"){let v=document.getElementById("video");v.pause();v.removeAttribute("src");v.load()}document.body.style.overflow=""}
+function backdropClose(e,id){if(e.target.id===id)closeModal(id)}
+function openAdmin(){renderAdmin();openModal("adminModal")}
+function addAnime(e){e.preventDefault();let title=document.getElementById("fTitle").value.trim();if(!title)return;let video=document.getElementById("fVideo").value.trim(),download=document.getElementById("fDownload").value.trim();let a={id:"custom_"+Date.now(),title,category:document.getElementById("fCategory").value.trim()||"Other",year:Number(document.getElementById("fYear").value)||"",poster:document.getElementById("fPoster").value.trim(),description:document.getElementById("fDescription").value.trim(),episodes:[{title:"Episode 1",video,download,audio:[],subtitles:[]}]};library.unshift(a);persist();e.target.reset();render();renderAdmin();toast("Anime added to this browser's catalog")}
+function renderAdmin(){document.getElementById("adminList").innerHTML=library.map(a=>`<div class="admin-row"><span>${safe(a.title)}</span><button class="secondary" onclick="deleteAnime('${safe(a.id)}')">Delete</button></div>`).join("")}
+function deleteAnime(id){if(!confirm("Delete this title from this browser?"))return;library=library.filter(a=>a.id!==id);watchlist=watchlist.filter(x=>x!==id);persist();render();renderAdmin();toast("Title deleted")}
+document.getElementById("search").addEventListener("keydown",e=>{if(e.key==="Escape"){e.target.value="";render()}});
+render();
 </script>
 </body>
-</html>
+   </html>
